@@ -2,7 +2,7 @@ name: Publish
 
 # Publishes the @wildwinter packages to the public npm registry (npmjs.org) when
 # a GitHub Release is published. toolkit stands alone; expr publishes before
-# scoperegistry, expr-specificity and expr-editor, which depend on it. Cut releases with
+# scoperegistry and expr-editor, which depend on it. Cut releases with
 # `npm run release:expr -- patch` (etc.) - that script bumps package.json,
 # commits, pushes, and tags in one step, so the released tag always points at a
 # fresh, not-yet-published version. (Tagging a version that's already on the
@@ -91,14 +91,4 @@ jobs:
             echo "@wildwinter/expr-editor@$VER already published; skipping."
           else
             npm publish -w packages/expr-editor
-          fi
-      # expr-specificity peer-depends on expr, and nothing here depends on it, so it goes last:
-      # a package whose publish fails must not stop the ones after it.
-      - name: Publish @wildwinter/expr-specificity
-        run: |
-          VER=$(node -p "require('./packages/expr-specificity/package.json').version")
-          if npm view "@wildwinter/expr-specificity@$VER" version >/dev/null 2>&1; then
-            echo "@wildwinter/expr-specificity@$VER already published; skipping."
-          else
-            npm publish -w packages/expr-specificity
           fi

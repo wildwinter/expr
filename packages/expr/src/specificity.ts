@@ -1,17 +1,19 @@
 // ---------------------------------------------------------------------------
-// @wildwinter/expr-specificity - public surface.
+// @wildwinter/expr/specificity - public surface of the second entry point.
 //
 // Matched-constraint specificity: score how many atomic constraints in an
 // expression are actively holding it true against the current state. An
 // evaluation-aware walk (unlike a static clause count, an `or`'s score depends
 // on which branch is currently matching). Shared by Storylet Studio (storylet
 // draw priority) and Patter (dialogue best-match), which had independently
-// grown the same algorithm.
+// grown the same algorithm. Until expr 1.1.0 it was its own package,
+// @wildwinter/expr-specificity.
 //
-// Built on @wildwinter/expr's `ExprNode`. The host supplies truthiness via an
-// `evalTruthy` closure, so this package stays ignorant of the eval context,
-// the dialect, and the host's truthiness rule - each host keeps its own
-// behaviour while sharing one definition of the walk.
+// Built on the main entry's `ExprNode`, imported from `@wildwinter/expr` (kept
+// external by the build), so an install holds one copy of the language. The
+// host supplies truthiness via an `evalTruthy` closure, so this module stays
+// ignorant of the eval context, the dialect, and the host's truthiness rule:
+// each host keeps its own behaviour while sharing one definition of the walk.
 // ---------------------------------------------------------------------------
 
 import type { ExprNode } from "@wildwinter/expr";

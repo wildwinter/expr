@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import type { ExprNode } from "@wildwinter/expr";
 import {
   matchedSpecificity, CHECK_FLAGS_COUNTING_CALL, type EvalTruthy, type CountingCall,
-} from "../src/index.js";
+} from "../src/specificity.js";
 
 // ---------------------------------------------------------------------------
 // Tree builders + a mock evalTruthy. The scorer is decoupled from evaluation:

@@ -64,6 +64,47 @@ interface Dialect     { scopes: ScopeDef[]; defaultScope: string; functions: Rec
 A scope absent from the context resolves to `false`. A property missing from a *present* scope
 follows that scope's `missing` policy.
 
+## Specificity
+
+`@wildwinter/expr/specificity` scores **how many atomic constraints in a condition are actively holding it true**
+against the current state. It's evaluation-aware, not a static clause count: an `or` scores its branch that's
+matching, and an `and` sums the constraints that must all hold. It's the primitive behind Storylet Studio's storylet
+draw priority and Patter's dialogue best-match.
+
+It knows nothing of evaluation. You pass an `ExprNode` and an `evalTruthy` closure that says whether a subtree holds
+now, so your eval context, dialect, and truthiness rule stay yours.
+
+```ts
+import { evaluate, deserialiseAst } from "@wildwinter/expr";
+import { matchedSpecificity } from "@wildwinter/expr/specificity";
+
+const node = deserialiseAst(condition.ast);
+const score = matchedSpecificity(node, (n) => conditionPasses(evaluate(n, ctx, dialect)));
+// `@x == 5 and @y > 3` with both holding: 2
+// `@a == 1 or @b == 1` with either holding: 1
+```
+
+The walk carries a polarity `want` (the truth value a subtree must have for the whole to hold), `true` at the root,
+and applies De Morgan as it descends:
+
+| Node | Score |
+|---|---|
+| atom (comparison, property, literal, ordinary call) | `1` if its truth matches `want`, else `0` |
+| `and` | under `want`, both must hold: `left + right`, else `0`; under `!want`, as `or` |
+| `or` | under `want`, the strongest branch: `max(left, right)`; under `!want`, as `and` |
+| `not` | the operand, with `want` flipped |
+| counting call (by default `check_flags`) | its operand count when it must hold and does, else as a negated atom |
+
+`check_flags(v, f1..fN)` counts as N constraints (at least 1).
+
+- `matchedSpecificity(node, evalTruthy, opts?): number`
+- `opts.want`: the root polarity (default `true`).
+- `opts.countingCalls`: calls scored by operand count (default `[CHECK_FLAGS_COUNTING_CALL]`).
+- `CHECK_FLAGS_COUNTING_CALL`: the built-in `check_flags` rule.
+- Types: `EvalTruthy`, `CountingCall`, `MatchedSpecificityOptions`.
+
+It was its own package, `@wildwinter/expr-specificity`, until expr 1.1.0; the names are unchanged.
+
 ## License
 
 MIT (c) Ian Thomas.

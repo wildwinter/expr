@@ -1,5 +1,17 @@
 # @wildwinter/expr
 
+## 1.1.0
+
+### Added
+
+- **`@wildwinter/expr/specificity`, a second entry point**, holding what was the package `@wildwinter/expr-specificity`
+  (`matchedSpecificity`, `CHECK_FLAGS_COUNTING_CALL`, and the types `EvalTruthy`, `CountingCall` and
+  `MatchedSpecificityOptions`), under the same names and with the same behaviour. It's a subpath rather than part of
+  the main entry, so the main entry's size and surface don't change, and it imports the main entry rather than
+  bundling its own copy. A game now installs one package for both. To move across, change the import from
+  `@wildwinter/expr-specificity` to `@wildwinter/expr/specificity` and drop the old dependency. That package takes no
+  more releases; its last version stays installable. The native kernels' specificity sources don't change.
+
 ## 1.0.1
 
 ### Fixed

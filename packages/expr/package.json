@@ -16,7 +16,9 @@
     "evaluator",
     "ast",
     "dsl",
-    "conditions"
+    "conditions",
+    "specificity",
+    "best-match"
   ],
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -26,6 +28,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
+    },
+    "./specificity": {
+      "types": "./dist/specificity.d.ts",
+      "import": "./dist/specificity.js",
+      "require": "./dist/specificity.cjs"
     }
   },
   "files": [

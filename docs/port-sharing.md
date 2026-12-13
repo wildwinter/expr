@@ -400,7 +400,7 @@ both plugins' existing public names. A wrapper that turned out to hold nothing
 at all, Patterplay's C++ `Expression.h`, was deleted rather than kept for
 symmetry.
 
-**Also settled along the way**: truthiness. `expr-specificity` calls it
+**Also settled along the way**: truthiness. `@wildwinter/expr/specificity` calls it
 host-bound, and it is, but the two families had drifted to different answers
 (the Storylet Engine admitted only booleans and numbers; Patterplay also
 admitted a non-empty string or flag list). That was an accident of writing the
