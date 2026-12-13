@@ -42,7 +42,7 @@ const corpora = [
  *  packages do not import JSON), with a banner, so the product's compiler reads the same list. */
 const vocabulary = {
   source: path.join(root, "family/engine-scopes.json"),
-  targets: ["storylets/packages/dialect/src/engine-scopes.ts", "patter/packages/dialect/src/engine-scopes.ts"],
+  targets: ["storylets/packages/dialect/src/engine-scopes.ts", "patter/packages/model/src/engine-scopes.ts"],
   render: (json) => {
     const { scopes } = JSON.parse(json);
     const rows = scopes.map((s) => `  { token: ${JSON.stringify(s.token)}, engine: ${JSON.stringify(s.engine)}, means: ${JSON.stringify(s.means)} },`).join("\n");
