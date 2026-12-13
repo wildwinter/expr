@@ -350,6 +350,7 @@ const sources = [
   { target: "releaseKit", from: "tooling/release/runtime-lockstep.test.ts", to: (f) => `${f.repo}/scripts/runtime-lockstep.test.ts`, comment: "//" },
   { target: "releaseKit", from: "tooling/release/latest-release.test.ts", to: (f) => `${f.repo}/scripts/latest-release.test.ts`, comment: "//" },
   { target: "releaseKit", from: "tooling/release/play-runtimes.test.ts", to: (f) => `${f.repo}/scripts/play-runtimes.test.ts`, comment: "//" },
+  { target: "releaseKit", from: "tooling/release/release-guard.test.ts", to: (f) => `${f.repo}/scripts/release-guard.test.ts`, comment: "//" },
   { target: "releaseKit", from: "tooling/release/git-hooks/pre-push", to: (f) => `${f.repo}/scripts/git-hooks/pre-push`, comment: "#", exec: true },
   { target: "tooling", from: "tooling/check-published-manifests.mjs", to: (f) => `${f.repo}/scripts/check-published-manifests.mjs`, comment: "//", subs: (f) => f.tooling },
   { target: "tooling", from: "tooling/third-party-notices.mjs", to: (f) => `${f.repo}/scripts/third-party-notices.mjs`, comment: "//", subs: (f) => f.tooling },
