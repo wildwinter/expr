@@ -214,8 +214,7 @@ const check = process.argv.includes("--check");
  * Every target is OPTIONAL. A family names the engines it ships (`godot`, `unreal`,
  * `unity`), the test hosts that run the shared corpora on them (`godotTest`,
  * `unrealTest`, `unityTest`), whether it takes the shared checks (`tooling`),
- * whether it takes the release kit (`releaseKit`; its npm tools share one version), and whether it still
- * versions with Changesets instead (`changesets`); a source whose target a family leaves out is simply not copied there.
+ * and whether it takes the release kit (`releaseKit`; its npm tools share one version); a source whose target a family leaves out is simply not copied there.
  * A C#-only family is therefore a few lines: `repo`, `unity`, `unityTest`, and
  * `unityKernel` (see the header).
  */
@@ -238,9 +237,9 @@ const families = [
     },
     // GDScript names: the family's class_name shims, for the shared sources' messages.
     gd: { __EXPR_BAG_LABEL__: "StoryletPropertyBag", __EXPR_REGISTRY_LABEL__: "StoryletScopeRegistry" },
-    changesets: true,
+    releaseKit: true,
     tooling: {
-      __EXPR_LOCKSTEP__: "@storylet-studio/runtime,@storylet-studio/play-helpers",
+      __EXPR_LOCKSTEP__: "@storylet-studio/runtime",
       __EXPR_FAMILY__: "Storylet Engine",
       __EXPR_UE_DEMO__: "StoryletEngineDemo",
     },
@@ -334,10 +333,6 @@ const sources = [
   // bug in the guard had to be fixed in both copies within an hour of the second being
   // written. The duplication scanner could not see either file until it was taught to
   // look at scripts/ on the same day.
-  // The changeset guard goes only to a family that still versions its npm packages with Changesets (`changesets`).
-  // Patter's tools share one version moved by its own `bump:tools` (patterkit design/proposals/release-tooling.md),
-  // so it has no changesets to guard and keeps a guard of its own.
-  { target: "changesets", from: "tooling/release-guard.mjs", to: (f) => `${f.repo}/scripts/release-guard.mjs`, comment: "//", subs: (f) => f.tooling },
   // The release kit: one copy of the scripts that bump, tag, publish, and guard a family's releases, for a family
   // whose npm tools share one version (`releaseKit`; patterkit design/proposals/release-tooling.md, R2). They take
   // no substitutions: everything that differs between families is in that repo's own release.config.json.
