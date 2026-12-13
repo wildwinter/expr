@@ -213,8 +213,8 @@ const check = process.argv.includes("--check");
  *
  * Every target is OPTIONAL. A family names the engines it ships (`godot`, `unreal`,
  * `unity`), the test hosts that run the shared corpora on them (`godotTest`,
- * `unrealTest`, `unityTest`), and whether it takes the shared release scripts
- * (`tooling`); a source whose target a family leaves out is simply not copied there.
+ * `unrealTest`, `unityTest`), whether it takes the shared release scripts
+ * (`tooling`), and whether it versions with Changesets (`changesets`); a source whose target a family leaves out is simply not copied there.
  * A C#-only family is therefore a few lines: `repo`, `unity`, `unityTest`, and
  * `unityKernel` (see the header).
  */
@@ -237,6 +237,7 @@ const families = [
     },
     // GDScript names: the family's class_name shims, for the shared sources' messages.
     gd: { __EXPR_BAG_LABEL__: "StoryletPropertyBag", __EXPR_REGISTRY_LABEL__: "StoryletScopeRegistry" },
+    changesets: true,
     tooling: {
       __EXPR_LOCKSTEP__: "@storylet-studio/runtime,@storylet-studio/play-helpers",
       __EXPR_FAMILY__: "Storylet Engine",
@@ -331,7 +332,10 @@ const sources = [
   // bug in the guard had to be fixed in both copies within an hour of the second being
   // written. The duplication scanner could not see either file until it was taught to
   // look at scripts/ on the same day.
-  { target: "tooling", from: "tooling/release-guard.mjs", to: (f) => `${f.repo}/scripts/release-guard.mjs`, comment: "//", subs: (f) => f.tooling },
+  // The changeset guard goes only to a family that still versions its npm packages with Changesets (`changesets`).
+  // Patter's tools share one version moved by its own `bump:tools` (patterkit design/proposals/release-tooling.md),
+  // so it has no changesets to guard and keeps a guard of its own.
+  { target: "changesets", from: "tooling/release-guard.mjs", to: (f) => `${f.repo}/scripts/release-guard.mjs`, comment: "//", subs: (f) => f.tooling },
   { target: "tooling", from: "tooling/check-published-manifests.mjs", to: (f) => `${f.repo}/scripts/check-published-manifests.mjs`, comment: "//", subs: (f) => f.tooling },
   { target: "tooling", from: "tooling/third-party-notices.mjs", to: (f) => `${f.repo}/scripts/third-party-notices.mjs`, comment: "//", subs: (f) => f.tooling },
   { target: "tooling", from: "tooling/check-unreal-plugin.sh", to: (f) => `${f.repo}/scripts/check-unreal-plugin.sh`, comment: "#", subs: (f) => f.tooling, exec: true },
